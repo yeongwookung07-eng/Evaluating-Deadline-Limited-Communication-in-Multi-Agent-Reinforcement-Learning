@@ -4,6 +4,8 @@ Five agents send messages, but only the first packet arrives before the team mus
 
 In one Hallway experiment, round robin cut offered traffic by **80%** while preserving every received update, action, and reward across **400 paired episodes**. This project examines when traffic savings change what agents know, how much time they have to act, and which actions they execute.
 
+The main analyses used [simulation logs](results/runs/) from Hallway and Broadcast and pairs of handwritten digit images from the MNIST dataset for the MNIST-sum task.
+
 [Experiments and configurations](experiments/docs/EXPERIMENTS.md) · [Models](models/) · [Checkpoints](checkpoints/) · [Result tables](results/tables/) · [Setup](experiments/docs/REPRODUCE.md)
 
 ## Evaluation protocol
