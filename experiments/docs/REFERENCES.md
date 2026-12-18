@@ -23,9 +23,8 @@ The exact Hallway environment comes from [CASEC-MACO-benchmark](https://github.c
 
 SMACv2 is attributed to Ellis et al. (NeurIPS Datasets and Benchmarks 2023), https://github.com/oxwhirl/smacv2. Runtime, maps and simulator binaries are separate dependencies. The research code has no newly assigned blanket license; third-party notices remain effective.
 
-## Complete manuscript reference map
+## Project references
 
-All 29 active entries in [references.bib](https://github.com/yeongwookung07-eng/Evaluating-Deadline-Limited-Communication-in-Multi-Agent-Reinforcement-Learning/blob/296b29a9684176f5eac332794041ce52fe25b6c1/paper/references.bib) are cited in the main paper.
 
 | Key | Role | Primary source |
 | --- | --- | --- |
@@ -58,7 +57,4 @@ All 29 active entries in [references.bib](https://github.com/yeongwookung07-eng/
 | `schuirmann1987comparison` | Two one-sided tests used for exploratory equivalence; post-hoc margin remains explicit. | https://doi.org/10.1007/BF01068419 |
 | `hoerl1970ridge` | Ridge regression used in the held-out linear decoder. | https://doi.org/10.1080/00401706.1970.10488634 |
 | `alain2016understanding` | Separately trained linear probes as diagnostics of fixed representations; our ridge decoder is an adaptation, not a reproduction of their classifiers. | https://arxiv.org/abs/1610.01644 |
-
-| `peters2025emergent` | Journal-level review of emergent-language evaluation metrics. Main Related Work and Information Sheet distinguish that taxonomy from controlled deadline/history/execution interventions; not a native deadline baseline or a novelty proof. | https://link.springer.com/article/10.1007/s10458-025-09691-y |
-
-Publisher sections 6.6, 7.2.1 and 8 checked on 2026-11-26. Lowe et al. remains the closest direct message-use diagnostic; Zhu and Peters provide complementary journal-level analysis.
+| `peters2025emergent` | Review of emergent-language evaluation metrics. | https://link.springer.com/article/10.1007/s10458-025-09691-y |

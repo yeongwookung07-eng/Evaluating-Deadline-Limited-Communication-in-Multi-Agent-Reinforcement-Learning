@@ -1,6 +1,6 @@
 # Frozen-policy readiness and hard-action evaluation — 2026-11-26 KST
 
-Completed user-requested CPU-only evaluations. No parameters were trained, adapted again or selected using these outcomes. Existing manuscript/PDFs are unchanged. Results below extend evidence only within the stated models.
+Completed user-requested CPU-only evaluations. No parameters were trained, adapted again or selected using these outcomes. Results below extend evidence only within the stated models.
 
 ## 1. MNIST-sum: readiness uncertainty and decision overhead
 

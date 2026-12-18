@@ -8,7 +8,7 @@ Run these commands from the extracted review repository root on Linux. Both eval
 python3 experiments/prepare_inputs.py
 audit=experiments/deadline_comm/publication/jaamas/audit_sender_transfers.py
 runs=experiments/deadline_comm/runs
-fresh=$(mktemp -d "${TMPDIR:-/tmp}/jaamas-sequential.XXXXXX")
+fresh=$(mktemp -d "${TMPDIR:-/tmp}/sender-replay.XXXXXX")
 python3 -B "$audit" --runs "$runs" --output "$fresh/archived-audit.json"
 ```
 

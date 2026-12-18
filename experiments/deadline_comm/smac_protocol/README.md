@@ -1,6 +1,6 @@
 # SMACv2 delivery-attribution transfer (registered 2026-11-21)
 
-Purpose: test whether the existing deadline communication evaluation controls can be applied on a learned standard MARL task, not show that DAC must win. User explicitly requested training, evaluation, verification and a narrowly scoped KBS addition. This isolated follow-up does not change the historical charter, framework, external, Hallway results, native SMACv2 or prior checkpoints.
+Purpose: test whether the existing deadline communication evaluation controls can be applied on a learned standard MARL task, not show that DAC must win. This isolated follow-up does not change the historical charter, framework, external, Hallway results, native SMACv2 or prior checkpoints.
 
 Question/contract: with a frozen learned policy, same reset, lambda=1, shared link and cutoff, can lower offered traffic preserve the full timely delivery/cache/action history? Separately, how do Ideal Full/No-Comm/Full/RR/DAC affect held-out return, wins, goodput and CPU cost? Full and RR identity is tested on the same environment stream with independent hidden/cache/scheduler states. Both proposed actions must agree at every step for a full-trajectory identity claim. No simulator snapshot or unexecuted counterfactual-return claim is made. A live SC2 process cannot be deep-copied as a Hallway Python state can.
 
@@ -17,7 +17,7 @@ Evaluation: slow20kB/s/5ms and medium100kB/s/2ms, all methods lambda1 to isolate
 Falsification/adoption: any full-history mismatch rejects identity for that episode; retained mismatches are reported, not filtered. Gate failure blocks scheduler interpretation. Ideal-NoComm and DAC-RR report seed-paired differences, bootstrap CIs and raw seed/episode rows without assuming positive effects. Successful transfer means controls execute with valid identity/replay checks and expose interpretable mechanisms; it does not require DAC to win. Scientific superiority requires separate evidence.
 
 Entry: `.../smacv2_runtime_20261119_001/venv/bin/python -m experiments.deadline_comm.smac_protocol.campaign --config experiments/deadline_comm/configs/smacv2_protocol.yaml`.
-Output: `runs/smacv2_protocol_20261121_001/` with pre-execution manifest, source hashes, per-phase training logs/checkpoints, gate JSON, held-out episodes/steps/messages, same-history diagnostics, aggregate JSON/CSV and Korean results report. Existing manuscript is not edited with predicted values; verified result-only addendum is generated after evaluation. Status: **registered / implementation**.
+Output: `runs/smacv2_protocol_20261121_001/` with pre-execution manifest, source hashes, per-phase training logs/checkpoints, gate JSON, held-out episodes/steps/messages, same-history diagnostics, aggregate JSON/CSV and Korean results report. Status: **registered / implementation**.
 
 Pre-production budget amendment after real-engine smoke: 16 held-out episodes per seed/method/condition/mode (960 main episodes plus warmups), reduced from the prepared 32 because fresh SC2 launches dominate runtime. Gate remains 64 episodes and all 3 seeds; no production outcomes observed before this decision. Technical smoke completed 20 evaluation cells and native replay checks; raw audit completed.
 

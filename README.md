@@ -2,7 +2,7 @@
 
 Five agents send messages, but only the first packet arrives before the team must act. Would the team behave differently if the other four agents stayed silent?
 
-In one Hallway experiment, round robin cut offered traffic by **80%** while preserving every received update, action, and reward across **400 paired episodes**. This project examines when traffic savings change what agents know, how much time they have to act, and which actions they execute.
+In one Hallway experiment, round robin cut offered traffic by **80%** while preserving every received update, action, and reward across **400 paired episodes**. This personal project examines when traffic savings change what agents know, how much time they have to act, and which actions they execute.
 
 The main analyses used [simulation logs](results/runs/) from Hallway and Broadcast and pairs of handwritten digit images from the MNIST dataset for the MNIST-sum task.
 

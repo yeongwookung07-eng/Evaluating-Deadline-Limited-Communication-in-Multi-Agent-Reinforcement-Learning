@@ -1,6 +1,6 @@
 # Frozen-policy deployment robustness — registered 2026-11-26 KST
 
-Status: **completed**. Registration below was written before execution. See [full results](results/RESULTS.md), [Korean interpretation](results/RESULTS_KO.md) and [figure](results/robustness.png). User explicitly requested evaluating uncertain readiness and rejecting late actions, with checkpoints frozen. No training/GPU, foundation modification, historical rerun or manuscript change. Sources are the retained external MNIST-sum and broadcast receiver-adaptation components; no new paper citation.
+Status: **completed**. Registration below was written before execution. See [full results](results/RESULTS.md), [Korean interpretation](results/RESULTS_KO.md) and [figure](results/robustness.png). User explicitly requested evaluating uncertain readiness and rejecting late actions, with checkpoints frozen. No training/GPU, foundation modification, or historical rerun. Sources are the retained external MNIST-sum and broadcast receiver-adaptation components; no new paper citation.
 
 ## MNIST-sum: uncertain preparation time and admission cost
 
@@ -52,4 +52,4 @@ Broadcast (10 fixed policies/previously fitted heads, 3 processes): primary norm
 
 Completed18,000 evaluation episodes/360,000steps across900 cells, plus excluded warmups,72-episode smoke and historical/control checks. Main per-process wall times237.93/139.30/138.16s; MNIST6.01s. Both remain within registered bounds. CPU one thread, no new fitting/GPU, all input model hashes unchanged. All22 focused tests pass; independent audit verifies1,382,400 MNIST example cells, every broadcast trace and seed-level aggregation. [Validation receipt](results/validation.json). All scientific code is isolated in this component; no shared framework or historical implementation changed.
 
-Adopt conditional uncertainty robustness and survival of the existing labelled-head gain under normal-access hard fallback. Reject universal robustness, Full-identity preservation under estimate error, and source-aware hard-deadline deployment benefit in this implementation. The zero-gain/high-cost cases are retained as central negative evidence. Neither the canonical manuscript nor submission packages were rebuilt or edited. These results are recorded as a subsequent evidence extension; integrating them into a manuscript is a separate editorial step.
+Adopt conditional uncertainty robustness and survival of the existing labelled-head gain under normal-access hard fallback. Reject universal robustness, Full-identity preservation under estimate error, and source-aware hard-deadline deployment benefit in this implementation. The zero-gain/high-cost cases are retained as central negative evidence.
