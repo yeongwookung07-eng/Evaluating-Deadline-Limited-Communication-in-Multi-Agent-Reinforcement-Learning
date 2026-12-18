@@ -3,7 +3,6 @@ import csv
 import json
 from pathlib import Path
 import math
-import pytest
 
 ROOT=Path(__file__).parents[1]/'experiments/deadline_comm'
 
@@ -30,7 +29,8 @@ def validate_artifacts(path):
     assert len(result['groups'])==len({(r['condition'],r['method']) for r in episodes})
     return dict(steps=len(steps),episodes=len(episodes),messages=len((path/'messages.jsonl').read_text().splitlines()))
 
-def test_smoke_artifacts_if_present():
+def test_smoke_artifacts():
     path=ROOT/'runs/smoke_eval_003'
-    if not path.exists(): pytest.skip('Integration smoke artifacts not created yet')
+    if not path.exists():
+        path = Path(__file__).parent / 'fixtures/smoke_eval_003'
     validate_artifacts(path)

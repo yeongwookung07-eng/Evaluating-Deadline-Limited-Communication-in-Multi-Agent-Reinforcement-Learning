@@ -1,0 +1,433 @@
+{
+  "settings": {
+    "question": "Does the timing gain survive a new panel and exact averaging over random offers?",
+    "hypothesis": "Correct-sum accuracy improves at 750 us for the frozen both-bias policies.",
+    "competing_explanation": "Favorable original pairs, readiness assignment or sampled random offers.",
+    "contract": "Uniform random offers select exactly k of n pairs. Each timely pair is included with probability k/n. Compare expected correct-sum rewards on the same image pairs and readiness.",
+    "control": "Match offered bytes exactly. Full must match informed reception. Independently trained no-bias policies are descriptive controls only.",
+    "criterion": "Require all three primary gains and the paired seed t interval lower bound above zero. Otherwise report inconclusive. Zero gains required for all-late and all-timely boundaries.",
+    "scope": "One-step known readiness, no new training or physical latency claim.",
+    "source_config": "experiments/deadline_comm/configs/external_deadline_mnist_v2.yaml",
+    "training_seeds": [
+      0,
+      1,
+      2
+    ],
+    "panel_seed": 20261218,
+    "pairs": 1024,
+    "exclude": "Primary test images from the original 2048 learning pairs and 1024 admission pairs, both roles. Auxiliary shuffle draws outside these panels are not covered.",
+    "primary_us": 750,
+    "wall_seconds": 120,
+    "threads": 1,
+    "output": "results/followup/mnist_disjoint_20261218_001"
+  },
+  "excluded_images": 4597,
+  "primary": {
+    "both": {
+      "informed_pct": 29.404934137686286,
+      "random_pct": 19.541374561963355,
+      "gain_pp": 9.863559575722933,
+      "seed_gains_pp": [
+        9.699416512074308,
+        8.945886355179717,
+        10.945375859914778
+      ],
+      "ci95_pp": [
+        7.355076405546653,
+        12.372042745899213
+      ]
+    },
+    "no_bias": {
+      "informed_pct": 9.178802538569423,
+      "random_pct": 9.162352694276532,
+      "gain_pp": 0.016449844292892885,
+      "seed_gains_pp": [
+        0.012799524649277845,
+        0.020656227021453328,
+        0.015893781207947485
+      ],
+      "ci95_pp": [
+        0.00661822862005066,
+        0.02628145996573511
+      ]
+    }
+  },
+  "criterion_met": true,
+  "rows": [
+    {
+      "arm": "no_bias",
+      "seed": 0,
+      "deadline_us": 250,
+      "offers_each": 0,
+      "offered_bytes_each": 0.0,
+      "informed_delivery": 0.0,
+      "random_delivery": 0.0,
+      "informed_pct": 9.042516848603555,
+      "random_pct": 9.042516848603555,
+      "gain_pp": 0.0
+    },
+    {
+      "arm": "no_bias",
+      "seed": 0,
+      "deadline_us": 500,
+      "offers_each": 256,
+      "offered_bytes_each": 4.25,
+      "informed_delivery": 0.25,
+      "random_delivery": 0.0625,
+      "informed_pct": 9.058141204990108,
+      "random_pct": 9.046422937700193,
+      "gain_pp": 0.011718267289913886
+    },
+    {
+      "arm": "no_bias",
+      "seed": 0,
+      "deadline_us": 750,
+      "offers_each": 512,
+      "offered_bytes_each": 8.5,
+      "informed_delivery": 0.5,
+      "random_delivery": 0.25,
+      "informed_pct": 9.06811589790211,
+      "random_pct": 9.055316373252834,
+      "gain_pp": 0.012799524649277845
+    },
+    {
+      "arm": "no_bias",
+      "seed": 0,
+      "deadline_us": 1000,
+      "offers_each": 768,
+      "offered_bytes_each": 12.75,
+      "informed_delivery": 0.75,
+      "random_delivery": 0.5625,
+      "informed_pct": 9.081366601527769,
+      "random_pct": 9.071654163296717,
+      "gain_pp": 0.009712438231053992
+    },
+    {
+      "arm": "no_bias",
+      "seed": 0,
+      "deadline_us": 1250,
+      "offers_each": 1024,
+      "offered_bytes_each": 17.0,
+      "informed_delivery": 1.0,
+      "random_delivery": 1.0,
+      "informed_pct": 9.089509807414448,
+      "random_pct": 9.089509807414448,
+      "gain_pp": 0.0
+    },
+    {
+      "arm": "both",
+      "seed": 0,
+      "deadline_us": 250,
+      "offers_each": 0,
+      "offered_bytes_each": 0.0,
+      "informed_delivery": 0.0,
+      "random_delivery": 0.0,
+      "informed_pct": 10.135299971364764,
+      "random_pct": 10.135299971364764,
+      "gain_pp": 0.0
+    },
+    {
+      "arm": "both",
+      "seed": 0,
+      "deadline_us": 500,
+      "offers_each": 256,
+      "offered_bytes_each": 4.25,
+      "informed_delivery": 0.25,
+      "random_delivery": 0.0625,
+      "informed_pct": 19.922777264131668,
+      "random_pct": 12.58216929455649,
+      "gain_pp": 7.3406079695751805
+    },
+    {
+      "arm": "both",
+      "seed": 0,
+      "deadline_us": 750,
+      "offers_each": 512,
+      "offered_bytes_each": 8.5,
+      "informed_delivery": 0.5,
+      "random_delivery": 0.25,
+      "informed_pct": 29.534132995513378,
+      "random_pct": 19.83471648343907,
+      "gain_pp": 9.699416512074308
+    },
+    {
+      "arm": "both",
+      "seed": 0,
+      "deadline_us": 1000,
+      "offers_each": 768,
+      "offered_bytes_each": 12.75,
+      "informed_delivery": 0.75,
+      "random_delivery": 0.5625,
+      "informed_pct": 38.8130966300276,
+      "random_pct": 31.64364746536189,
+      "gain_pp": 7.169449164665707
+    },
+    {
+      "arm": "both",
+      "seed": 0,
+      "deadline_us": 1250,
+      "offers_each": 1024,
+      "offered_bytes_each": 17.0,
+      "informed_delivery": 1.0,
+      "random_delivery": 1.0,
+      "informed_pct": 47.9994930016302,
+      "random_pct": 47.9994930016302,
+      "gain_pp": 0.0
+    },
+    {
+      "arm": "no_bias",
+      "seed": 1,
+      "deadline_us": 250,
+      "offers_each": 0,
+      "offered_bytes_each": 0.0,
+      "informed_delivery": 0.0,
+      "random_delivery": 0.0,
+      "informed_pct": 9.136977976686467,
+      "random_pct": 9.136977976686467,
+      "gain_pp": 0.0
+    },
+    {
+      "arm": "no_bias",
+      "seed": 1,
+      "deadline_us": 500,
+      "offers_each": 256,
+      "offered_bytes_each": 4.25,
+      "informed_delivery": 0.25,
+      "random_delivery": 0.0625,
+      "informed_pct": 9.156791940757076,
+      "random_pct": 9.141931467704119,
+      "gain_pp": 0.014860473052956373
+    },
+    {
+      "arm": "no_bias",
+      "seed": 1,
+      "deadline_us": 750,
+      "offers_each": 512,
+      "offered_bytes_each": 8.5,
+      "informed_delivery": 0.5,
+      "random_delivery": 0.25,
+      "informed_pct": 9.178290430729374,
+      "random_pct": 9.157634203707921,
+      "gain_pp": 0.020656227021453328
+    },
+    {
+      "arm": "no_bias",
+      "seed": 1,
+      "deadline_us": 1000,
+      "offers_each": 768,
+      "offered_bytes_each": 12.75,
+      "informed_delivery": 0.75,
+      "random_delivery": 0.5625,
+      "informed_pct": 9.194483073074327,
+      "random_pct": 9.180106798977363,
+      "gain_pp": 0.014376274096965303
+    },
+    {
+      "arm": "no_bias",
+      "seed": 1,
+      "deadline_us": 1250,
+      "offers_each": 1024,
+      "offered_bytes_each": 17.0,
+      "informed_delivery": 1.0,
+      "random_delivery": 1.0,
+      "informed_pct": 9.214468416922244,
+      "random_pct": 9.214468416922244,
+      "gain_pp": 0.0
+    },
+    {
+      "arm": "both",
+      "seed": 1,
+      "deadline_us": 250,
+      "offers_each": 0,
+      "offered_bytes_each": 0.0,
+      "informed_delivery": 0.0,
+      "random_delivery": 0.0,
+      "informed_pct": 9.474750844496436,
+      "random_pct": 9.474750844496436,
+      "gain_pp": 0.0
+    },
+    {
+      "arm": "both",
+      "seed": 1,
+      "deadline_us": 500,
+      "offers_each": 256,
+      "offered_bytes_each": 4.25,
+      "informed_delivery": 0.25,
+      "random_delivery": 0.0625,
+      "informed_pct": 17.696335728010393,
+      "random_pct": 11.530147065374925,
+      "gain_pp": 6.166188662635467
+    },
+    {
+      "arm": "both",
+      "seed": 1,
+      "deadline_us": 750,
+      "offers_each": 512,
+      "offered_bytes_each": 8.5,
+      "informed_delivery": 0.5,
+      "random_delivery": 0.25,
+      "informed_pct": 27.366523554855863,
+      "random_pct": 18.42063719967615,
+      "gain_pp": 8.945886355179717
+    },
+    {
+      "arm": "both",
+      "seed": 1,
+      "deadline_us": 1000,
+      "offers_each": 768,
+      "offered_bytes_each": 12.75,
+      "informed_delivery": 0.75,
+      "random_delivery": 0.5625,
+      "informed_pct": 35.898299838917765,
+      "random_pct": 29.292412590312434,
+      "gain_pp": 6.605887248605333
+    },
+    {
+      "arm": "both",
+      "seed": 1,
+      "deadline_us": 1250,
+      "offers_each": 1024,
+      "offered_bytes_each": 17.0,
+      "informed_delivery": 1.0,
+      "random_delivery": 1.0,
+      "informed_pct": 44.10084988659925,
+      "random_pct": 44.10084988659925,
+      "gain_pp": 0.0
+    },
+    {
+      "arm": "no_bias",
+      "seed": 2,
+      "deadline_us": 250,
+      "offers_each": 0,
+      "offered_bytes_each": 0.0,
+      "informed_delivery": 0.0,
+      "random_delivery": 0.0,
+      "informed_pct": 9.25821372466089,
+      "random_pct": 9.25821372466089,
+      "gain_pp": 0.0
+    },
+    {
+      "arm": "no_bias",
+      "seed": 2,
+      "deadline_us": 500,
+      "offers_each": 256,
+      "offered_bytes_each": 4.25,
+      "informed_delivery": 0.25,
+      "random_delivery": 0.0625,
+      "informed_pct": 9.278109837957762,
+      "random_pct": 9.26318775298511,
+      "gain_pp": 0.014922084972654133
+    },
+    {
+      "arm": "no_bias",
+      "seed": 2,
+      "deadline_us": 750,
+      "offers_each": 512,
+      "offered_bytes_each": 8.5,
+      "informed_delivery": 0.5,
+      "random_delivery": 0.25,
+      "informed_pct": 9.290001287076786,
+      "random_pct": 9.274107505868837,
+      "gain_pp": 0.015893781207947485
+    },
+    {
+      "arm": "no_bias",
+      "seed": 2,
+      "deadline_us": 1000,
+      "offers_each": 768,
+      "offered_bytes_each": 12.75,
+      "informed_delivery": 0.75,
+      "random_delivery": 0.5625,
+      "informed_pct": 9.311120142142617,
+      "random_pct": 9.297893537772184,
+      "gain_pp": 0.013226604370431154
+    },
+    {
+      "arm": "no_bias",
+      "seed": 2,
+      "deadline_us": 1250,
+      "offers_each": 1024,
+      "offered_bytes_each": 17.0,
+      "informed_delivery": 1.0,
+      "random_delivery": 1.0,
+      "informed_pct": 9.323213428945865,
+      "random_pct": 9.323213428945865,
+      "gain_pp": 0.0
+    },
+    {
+      "arm": "both",
+      "seed": 2,
+      "deadline_us": 250,
+      "offers_each": 0,
+      "offered_bytes_each": 0.0,
+      "informed_delivery": 0.0,
+      "random_delivery": 0.0,
+      "informed_pct": 9.423394142860074,
+      "random_pct": 9.423394142860074,
+      "gain_pp": 0.0
+    },
+    {
+      "arm": "both",
+      "seed": 2,
+      "deadline_us": 500,
+      "offers_each": 256,
+      "offered_bytes_each": 4.25,
+      "informed_delivery": 0.25,
+      "random_delivery": 0.0625,
+      "informed_pct": 19.718098919098047,
+      "random_pct": 11.997070336919569,
+      "gain_pp": 7.72102858217848
+    },
+    {
+      "arm": "both",
+      "seed": 2,
+      "deadline_us": 750,
+      "offers_each": 512,
+      "offered_bytes_each": 8.5,
+      "informed_delivery": 0.5,
+      "random_delivery": 0.25,
+      "informed_pct": 31.314145862689628,
+      "random_pct": 20.368770002774852,
+      "gain_pp": 10.945375859914778
+    },
+    {
+      "arm": "both",
+      "seed": 2,
+      "deadline_us": 1000,
+      "offers_each": 768,
+      "offered_bytes_each": 12.75,
+      "informed_delivery": 0.75,
+      "random_delivery": 0.5625,
+      "informed_pct": 42.452122099447294,
+      "random_pct": 34.194940110300486,
+      "gain_pp": 8.257181989146803
+    },
+    {
+      "arm": "both",
+      "seed": 2,
+      "deadline_us": 1250,
+      "offers_each": 1024,
+      "offered_bytes_each": 17.0,
+      "informed_delivery": 1.0,
+      "random_delivery": 1.0,
+      "informed_pct": 53.47204681622693,
+      "random_pct": 53.47204681622693,
+      "gain_pp": 0.0
+    }
+  ],
+  "data_sha256": {
+    "train-images-idx3-ubyte.gz": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+    "train-labels-idx1-ubyte.gz": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+    "t10k-images-idx3-ubyte.gz": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+    "t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6"
+  },
+  "checkpoint_sha256": {
+    "experiments/deadline_comm/external_biases/runs/mnist_sum_parallel_20261123_001/seed0_no_bias_12000.pt": "ecfa6908596b072f9ae77dcbfd10fdd069c017190e9d63832160b91fd724029c",
+    "experiments/deadline_comm/external_biases/runs/mnist_sum_parallel_20261123_001/seed0_both_12000.pt": "5c877abd413b2663452455fdb4edf8d27d0c43d2c2caea4ae38539469643adab",
+    "experiments/deadline_comm/external_biases/runs/mnist_sum_parallel_20261123_001/seed1_no_bias_12000.pt": "090dd612758967400278f9d9529189474d908cc0a7eb084d347d7095b5c4687f",
+    "experiments/deadline_comm/external_biases/runs/mnist_sum_parallel_20261123_001/seed1_both_12000.pt": "56bbf46420927d842c07a310eed56d9654b46602ac4f261fd00846a9ed49e6ef",
+    "experiments/deadline_comm/external_biases/runs/mnist_sum_parallel_20261123_001/seed2_no_bias_12000.pt": "d42247ed6f30f05abed6c5df0b1bda77e2ce66ef78e403e25a1c29a694471e1f",
+    "experiments/deadline_comm/external_biases/runs/mnist_sum_parallel_20261123_001/seed2_both_12000.pt": "5f77709d783eff61f61d9ae596f25b264ba022a397489748993be84b565dcaa1"
+  },
+  "seconds": 5.940568673890084
+}

@@ -35,6 +35,10 @@ We trained a separate decoder, called a probe, to recover the current hidden bit
 | [Computation time](../results/tables/hard_action.csv) | When agents repeated their previous action after missing the 2 ms deadline, the gain was **5.63 percentage points**. Adding 500 μs of processing made every candidate action late and eliminated the gain. |
 | [Transmission timing](../results/tables/external_deadlines.csv) | In MNIST-sum, both methods offered 8.5 bytes per episode on average. At a modeled 750 μs cutoff, using known packet readiness raised expected accuracy from 18.78% with random admission to 29.37%, a gain of **10.59 percentage points**. |
 
+### Follow-up on new MNIST images
+
+The original 10.59-point gain used one random transmission schedule. Averaging all schedules with the same packet count gave 9.88 points on the original pairs. On 1,024 new pairs we measured **9.86 points** [7.36, 12.37]. All three policies benefited. The separately trained no-bias controls gained only 0.016 points. [Experiment design, results and checks](../docs/research_experiment_journal.md)
+
 ## 4. What the results mean
 
 - **Sending fewer bytes can preserve what agents know.** In the one-packet Hallway setting, RR removed transmissions that would have missed the deadline anyway.

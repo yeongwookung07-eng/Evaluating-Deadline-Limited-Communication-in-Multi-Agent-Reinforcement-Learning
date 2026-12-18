@@ -48,3 +48,9 @@ python experiments/reproduce_paper_tables.py
 ```
 
 Compare the output in `results/local_recompute/paper_tables/` with the [included CSV files](results/tables/). The [verification guide](experiments/docs/TABLE_REPRODUCTION.md) describes which comparisons the scripts reproduce. The [input manifest](results/manifest.json) lists the saved files and their checksums.
+
+## MNIST-sum follow-up · 2026-12-18
+
+**Completed.** On 1,024 new image pairs, choosing packets that could arrive by 750 μs improved expected accuracy from 19.54% to 29.40% at equal traffic. The gain was **9.86 percentage points** [7.36, 12.37] across three frozen policies. This check averages over all random schedules with the same packet count. The original 10.59-point result used one schedule on different pairs.
+
+[Analysis and rerun command](docs/research_experiment_journal.md) · [Code](experiments/deadline_comm/mnist_disjoint_panel.py) · [Settings](experiments/deadline_comm/configs/mnist_disjoint_panel.yaml) · [Results](results/followup/mnist_disjoint_20261218_001/results.json)

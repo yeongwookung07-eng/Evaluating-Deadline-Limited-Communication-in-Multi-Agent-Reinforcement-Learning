@@ -21,3 +21,5 @@ The table verifier reads the printed values from the four reference tables and t
 ## Deployment robustness
 
 `runs/mnist_uncertain_readiness_20261126_001/` stores the exact uncertainty/cost summaries; `runs/broadcast_hard_deadline_20261126_001/` contains three process runs, 18,000 episode traces, 360,000 steps, summaries and independent validation. The manifest now includes 6,175 assets; original observations are preserved. New NPZ inputs reside under `results/data/runs/`. [Interpretation](../experiments/deadline_comm/deployment_robustness/results/RESULTS.md).
+
+The [new MNIST panel](followup/mnist_disjoint_20261218_001/) stores image indices, readiness, targets, full and missing-message action probabilities, model hashes and seed-level outcomes. These follow-up files are separate from the original manifest. [Analysis](../docs/research_experiment_journal.md).

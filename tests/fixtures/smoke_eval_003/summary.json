@@ -1,0 +1,529 @@
+{
+  "groups": [
+    {
+      "condition": "smoke",
+      "method": "full",
+      "episodes": 2,
+      "training_seeds": 1,
+      "mean_return": 0.0,
+      "return_ci95_seed_bootstrap": null,
+      "mean_wire_bytes": 240.0,
+      "action_miss_rate": 0.0,
+      "message_drop_rate": 0.0,
+      "mean_K": 5.0,
+      "p95_K": 5.0,
+      "mean_age": 0.0,
+      "timing": {
+        "encode_ns": {
+          "mean": 130708.75,
+          "p50": 127501.0,
+          "p95": 144227.3,
+          "p99": 147595.94
+        },
+        "gate_ns": {
+          "mean": 18764.535714285714,
+          "p50": 18153.5,
+          "p95": 18802.15,
+          "p99": 30375.130000000005
+        },
+        "cache_ns": {
+          "mean": 110777.78571428571,
+          "p50": 109136.0,
+          "p95": 123170.64999999998,
+          "p99": 128480.36
+        },
+        "act_ns": {
+          "mean": 168247.07142857142,
+          "p50": 164866.5,
+          "p95": 184719.3,
+          "p99": 189863.19
+        },
+        "other_ns": {
+          "mean": 51564.5,
+          "p50": 50897.0,
+          "p95": 54847.75,
+          "p99": 64275.83
+        },
+        "cpu_total_ns": {
+          "mean": 480062.64285714284,
+          "p50": 480001.5,
+          "p95": 498674.0,
+          "p99": 509370.39
+        },
+        "comm_model_ns": {
+          "mean": 2450000.0,
+          "p50": 2450000.0,
+          "p95": 2450000.0,
+          "p99": 2450000.0
+        },
+        "step_total_ns": {
+          "mean": 2930062.6428571427,
+          "p50": 2930001.5,
+          "p95": 2948674.0,
+          "p99": 2959370.39
+        },
+        "serialize_ns": {
+          "mean": 14787.107142857143,
+          "p50": 14768.0,
+          "p95": 15108.15,
+          "p99": 15497.87
+        },
+        "post_cpu_ns": {
+          "mean": 266892.89285714284,
+          "p50": 263708.5,
+          "p95": 280840.5,
+          "p99": 289417.56
+        }
+      },
+      "volume_rank": 5,
+      "deadline_rank": 1
+    },
+    {
+      "condition": "smoke",
+      "method": "periodic",
+      "episodes": 2,
+      "training_seeds": 1,
+      "mean_return": 0.0,
+      "return_ci95_seed_bootstrap": null,
+      "mean_wire_bytes": 120.0,
+      "action_miss_rate": 0.0,
+      "message_drop_rate": 0.0,
+      "mean_K": 2.5,
+      "p95_K": 3.0,
+      "mean_age": 0.4714285714285714,
+      "timing": {
+        "encode_ns": {
+          "mean": 128264.85714285714,
+          "p50": 125973.0,
+          "p95": 142399.8,
+          "p99": 144370.82
+        },
+        "gate_ns": {
+          "mean": 18380.10714285714,
+          "p50": 18349.5,
+          "p95": 18772.15,
+          "p99": 18854.67
+        },
+        "cache_ns": {
+          "mean": 69339.42857142857,
+          "p50": 74901.0,
+          "p95": 78271.6,
+          "p99": 88835.72
+        },
+        "act_ns": {
+          "mean": 163925.5357142857,
+          "p50": 162176.0,
+          "p95": 179175.3,
+          "p99": 179837.93
+        },
+        "other_ns": {
+          "mean": 44758.21428571428,
+          "p50": 44288.0,
+          "p95": 46753.75,
+          "p99": 59467.30000000001
+        },
+        "cpu_total_ns": {
+          "mean": 424668.14285714284,
+          "p50": 425394.0,
+          "p95": 444927.65,
+          "p99": 452509.27
+        },
+        "comm_model_ns": {
+          "mean": 1250000.0,
+          "p50": 1250000.0,
+          "p95": 1490000.0,
+          "p99": 1490000.0
+        },
+        "step_total_ns": {
+          "mean": 1674668.142857143,
+          "p50": 1677587.5,
+          "p95": 1934927.65,
+          "p99": 1942509.27
+        },
+        "serialize_ns": {
+          "mean": 8808.392857142857,
+          "p50": 8816.5,
+          "p95": 10369.0,
+          "p99": 10457.33
+        },
+        "post_cpu_ns": {
+          "mean": 229803.2857142857,
+          "p50": 231593.0,
+          "p95": 245764.09999999998,
+          "p99": 249538.92
+        }
+      },
+      "volume_rank": 3,
+      "deadline_rank": 1
+    },
+    {
+      "condition": "smoke",
+      "method": "random",
+      "episodes": 2,
+      "training_seeds": 1,
+      "mean_return": 0.0,
+      "return_ci95_seed_bootstrap": null,
+      "mean_wire_bytes": 130.28571428571428,
+      "action_miss_rate": 0.0,
+      "message_drop_rate": 0.0,
+      "mean_K": 2.7142857142857144,
+      "p95_K": 4.0,
+      "mean_age": 0.557142857142857,
+      "timing": {
+        "encode_ns": {
+          "mean": 128756.32142857143,
+          "p50": 126959.5,
+          "p95": 140154.65,
+          "p99": 143032.59
+        },
+        "gate_ns": {
+          "mean": 23931.64285714286,
+          "p50": 23889.5,
+          "p95": 24640.0,
+          "p99": 24879.96
+        },
+        "cache_ns": {
+          "mean": 73220.39285714286,
+          "p50": 76057.5,
+          "p95": 106116.24999999997,
+          "p99": 122694.25
+        },
+        "act_ns": {
+          "mean": 165741.9642857143,
+          "p50": 163423.5,
+          "p95": 178740.65,
+          "p99": 179798.96
+        },
+        "other_ns": {
+          "mean": 46032.67857142857,
+          "p50": 45463.5,
+          "p95": 56235.2,
+          "p99": 62499.15
+        },
+        "cpu_total_ns": {
+          "mean": 437683.0,
+          "p50": 434871.0,
+          "p95": 475560.65,
+          "p99": 490507.04000000004
+        },
+        "comm_model_ns": {
+          "mean": 1351071.4285714286,
+          "p50": 1490000.0,
+          "p95": 1970000.0,
+          "p99": 2320400.0
+        },
+        "step_total_ns": {
+          "mean": 1788754.4285714286,
+          "p50": 1923874.0,
+          "p95": 2445560.65,
+          "p99": 2810907.04
+        },
+        "serialize_ns": {
+          "mean": 9437.82142857143,
+          "p50": 10134.5,
+          "p95": 13422.8,
+          "p99": 14690.560000000001
+        },
+        "post_cpu_ns": {
+          "mean": 233943.9642857143,
+          "p50": 233371.0,
+          "p95": 259300.25,
+          "p99": 277078.17
+        }
+      },
+      "volume_rank": 4,
+      "deadline_rank": 1
+    },
+    {
+      "condition": "smoke",
+      "method": "tmc",
+      "episodes": 2,
+      "training_seeds": 1,
+      "mean_return": 0.0,
+      "return_ci95_seed_bootstrap": null,
+      "mean_wire_bytes": 44.57142857142857,
+      "action_miss_rate": 0.0,
+      "message_drop_rate": 0.0,
+      "mean_K": 0.9285714285714286,
+      "p95_K": 4.649999999999999,
+      "mean_age": 4.2,
+      "timing": {
+        "encode_ns": {
+          "mean": 133357.64285714287,
+          "p50": 130938.0,
+          "p95": 153868.4,
+          "p99": 155627.16
+        },
+        "gate_ns": {
+          "mean": 70933.25,
+          "p50": 72295.5,
+          "p95": 93044.2,
+          "p99": 94740.95
+        },
+        "cache_ns": {
+          "mean": 32082.64285714286,
+          "p50": 11597.5,
+          "p95": 106566.24999999999,
+          "p99": 111623.7
+        },
+        "act_ns": {
+          "mean": 169607.42857142858,
+          "p50": 169069.5,
+          "p95": 181588.45,
+          "p99": 191193.72
+        },
+        "other_ns": {
+          "mean": 42030.17857142857,
+          "p50": 37790.0,
+          "p95": 56006.399999999994,
+          "p99": 59245.13
+        },
+        "cpu_total_ns": {
+          "mean": 448011.14285714284,
+          "p50": 431349.5,
+          "p95": 526758.2999999999,
+          "p99": 556744.4400000001
+        },
+        "comm_model_ns": {
+          "mean": 461785.71428571426,
+          "p50": 0.0,
+          "p95": 2281999.9999999995,
+          "p99": 2450000.0
+        },
+        "step_total_ns": {
+          "mean": 909796.8571428572,
+          "p50": 431349.5,
+          "p95": 2795761.1499999994,
+          "p99": 2955361.67
+        },
+        "serialize_ns": {
+          "mean": 3574.785714285714,
+          "p50": 0.0,
+          "p95": 15772.5,
+          "p99": 16221.36
+        },
+        "post_cpu_ns": {
+          "mean": 205700.64285714287,
+          "p50": 190269.0,
+          "p95": 268660.7,
+          "p99": 273355.14
+        }
+      },
+      "volume_rank": 2,
+      "deadline_rank": 1
+    },
+    {
+      "condition": "smoke",
+      "method": "vbc",
+      "episodes": 2,
+      "training_seeds": 1,
+      "mean_return": 0.0,
+      "return_ci95_seed_bootstrap": null,
+      "mean_wire_bytes": 0.0,
+      "action_miss_rate": 0.0,
+      "message_drop_rate": 0.0,
+      "mean_K": 0.0,
+      "p95_K": 0.0,
+      "mean_age": null,
+      "timing": {
+        "encode_ns": {
+          "mean": 128754.17857142857,
+          "p50": 125818.0,
+          "p95": 143202.0,
+          "p99": 147630.36000000002
+        },
+        "gate_ns": {
+          "mean": 356000.1785714286,
+          "p50": 352185.0,
+          "p95": 373320.95,
+          "p99": 376899.54
+        },
+        "cache_ns": {
+          "mean": 12676.0,
+          "p50": 12528.5,
+          "p95": 12857.0,
+          "p99": 15502.520000000002
+        },
+        "act_ns": {
+          "mean": 165850.42857142858,
+          "p50": 161380.0,
+          "p95": 181548.0,
+          "p99": 182623.09
+        },
+        "other_ns": {
+          "mean": 44754.78571428572,
+          "p50": 44539.5,
+          "p95": 46837.7,
+          "p99": 48541.7
+        },
+        "cpu_total_ns": {
+          "mean": 708035.5714285715,
+          "p50": 712615.5,
+          "p95": 720380.45,
+          "p99": 728259.47
+        },
+        "comm_model_ns": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "step_total_ns": {
+          "mean": 708035.5714285715,
+          "p50": 712615.5,
+          "p95": 720380.45,
+          "p99": 728259.47
+        },
+        "serialize_ns": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "post_cpu_ns": {
+          "mean": 185862.64285714287,
+          "p50": 180907.0,
+          "p95": 201265.15,
+          "p99": 202531.49
+        }
+      },
+      "volume_rank": 1,
+      "deadline_rank": 1
+    }
+  ],
+  "comparisons": [
+    {
+      "condition": "smoke",
+      "a": "full",
+      "b": "periodic",
+      "rank_inversion": false,
+      "rank_tie": true,
+      "budget_relative_difference": 0.5,
+      "matched_budget_eligible": false,
+      "return_difference": 0.0,
+      "return_difference_ci95_seed_bootstrap": null,
+      "interpretation": "descriptive only; budget match is post-evaluation eligibility, not calibration"
+    },
+    {
+      "condition": "smoke",
+      "a": "full",
+      "b": "random",
+      "rank_inversion": false,
+      "rank_tie": true,
+      "budget_relative_difference": 0.4571428571428572,
+      "matched_budget_eligible": false,
+      "return_difference": 0.0,
+      "return_difference_ci95_seed_bootstrap": null,
+      "interpretation": "descriptive only; budget match is post-evaluation eligibility, not calibration"
+    },
+    {
+      "condition": "smoke",
+      "a": "full",
+      "b": "tmc",
+      "rank_inversion": false,
+      "rank_tie": true,
+      "budget_relative_difference": 0.8142857142857144,
+      "matched_budget_eligible": false,
+      "return_difference": 0.0,
+      "return_difference_ci95_seed_bootstrap": null,
+      "interpretation": "descriptive only; budget match is post-evaluation eligibility, not calibration"
+    },
+    {
+      "condition": "smoke",
+      "a": "full",
+      "b": "vbc",
+      "rank_inversion": false,
+      "rank_tie": true,
+      "budget_relative_difference": 1.0,
+      "matched_budget_eligible": false,
+      "return_difference": 0.0,
+      "return_difference_ci95_seed_bootstrap": null,
+      "interpretation": "descriptive only; budget match is post-evaluation eligibility, not calibration"
+    },
+    {
+      "condition": "smoke",
+      "a": "periodic",
+      "b": "random",
+      "rank_inversion": false,
+      "rank_tie": true,
+      "budget_relative_difference": 0.07894736842105257,
+      "matched_budget_eligible": false,
+      "return_difference": 0.0,
+      "return_difference_ci95_seed_bootstrap": null,
+      "interpretation": "descriptive only; budget match is post-evaluation eligibility, not calibration"
+    },
+    {
+      "condition": "smoke",
+      "a": "periodic",
+      "b": "tmc",
+      "rank_inversion": false,
+      "rank_tie": true,
+      "budget_relative_difference": 0.6285714285714286,
+      "matched_budget_eligible": false,
+      "return_difference": 0.0,
+      "return_difference_ci95_seed_bootstrap": null,
+      "interpretation": "descriptive only; budget match is post-evaluation eligibility, not calibration"
+    },
+    {
+      "condition": "smoke",
+      "a": "periodic",
+      "b": "vbc",
+      "rank_inversion": false,
+      "rank_tie": true,
+      "budget_relative_difference": 1.0,
+      "matched_budget_eligible": false,
+      "return_difference": 0.0,
+      "return_difference_ci95_seed_bootstrap": null,
+      "interpretation": "descriptive only; budget match is post-evaluation eligibility, not calibration"
+    },
+    {
+      "condition": "smoke",
+      "a": "random",
+      "b": "tmc",
+      "rank_inversion": false,
+      "rank_tie": true,
+      "budget_relative_difference": 0.6578947368421053,
+      "matched_budget_eligible": false,
+      "return_difference": 0.0,
+      "return_difference_ci95_seed_bootstrap": null,
+      "interpretation": "descriptive only; budget match is post-evaluation eligibility, not calibration"
+    },
+    {
+      "condition": "smoke",
+      "a": "random",
+      "b": "vbc",
+      "rank_inversion": false,
+      "rank_tie": true,
+      "budget_relative_difference": 1.0,
+      "matched_budget_eligible": false,
+      "return_difference": 0.0,
+      "return_difference_ci95_seed_bootstrap": null,
+      "interpretation": "descriptive only; budget match is post-evaluation eligibility, not calibration"
+    },
+    {
+      "condition": "smoke",
+      "a": "tmc",
+      "b": "vbc",
+      "rank_inversion": false,
+      "rank_tie": true,
+      "budget_relative_difference": 1.0,
+      "matched_budget_eligible": false,
+      "return_difference": 0.0,
+      "return_difference_ci95_seed_bootstrap": null,
+      "interpretation": "descriptive only; budget match is post-evaluation eligibility, not calibration"
+    }
+  ],
+  "rank_correlations": [
+    {
+      "condition": "smoke",
+      "kendall_tau_b": null
+    }
+  ],
+  "budget_tolerance": 0.05,
+  "limitations": [
+    "CPU timings are real; link delay is modeled.",
+    "No cross-policy causal guarantee from descriptive decomposition.",
+    "One checkpoint or short smoke cannot establish learning superiority.",
+    "Thresholds must be frozen on separate calibration data."
+  ]
+}

@@ -1,0 +1,16 @@
+question: Does the timing gain survive a new panel and exact averaging over random offers?
+hypothesis: Correct-sum accuracy improves at 750 us for the frozen both-bias policies.
+competing_explanation: Favorable original pairs, readiness assignment or sampled random offers.
+contract: Uniform random offers select exactly k of n pairs. Each timely pair is included with probability k/n. Compare expected correct-sum rewards on the same image pairs and readiness.
+control: Match offered bytes exactly. Full must match informed reception. Independently trained no-bias policies are descriptive controls only.
+criterion: Require all three primary gains and the paired seed t interval lower bound above zero. Otherwise report inconclusive. Zero gains required for all-late and all-timely boundaries.
+scope: One-step known readiness, no new training or physical latency claim.
+source_config: experiments/deadline_comm/configs/external_deadline_mnist_v2.yaml
+training_seeds: [0, 1, 2]
+panel_seed: 20261218
+pairs: 1024
+exclude: Primary test images from the original 2048 learning pairs and 1024 admission pairs, both roles. Auxiliary shuffle draws outside these panels are not covered.
+primary_us: 750
+wall_seconds: 120
+threads: 1
+output: results/followup/mnist_disjoint_20261218_001

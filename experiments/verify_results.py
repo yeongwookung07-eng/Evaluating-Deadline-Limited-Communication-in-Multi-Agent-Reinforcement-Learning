@@ -20,9 +20,16 @@ def receiver_audit():
     p=ROOT/'experiments/deadline_comm/runs/receiver_head_adaptation_20261123_001'
     data=[json.loads(line) for line in (p/'episodes.jsonl').open()]
     indexed={(r['seed'],r['scheduler'],r['arm'],r['episode']):r for r in data}
+    # A repeated episode can hide a missing paired control in a row count.
+    from itertools import product
+    expected = set(product(range(10), ('normal', 'source_aware'),
+                           ('original', 'adapted', 'shuffled'), range(20)))
+    if len(indexed) != len(data) or set(indexed) != expected:
+        raise ValueError('Missing or duplicate receiver episodes')
     for r in data:
         reference=indexed[r['seed'],r['scheduler'],'original',r['episode']]
-        assert len(r['trace'])==20
+        assert r['reset'] == reference['reset']
+        assert [step['t'] for step in r['trace']] == list(range(20))
         rewards=[]
         for actual, base in zip(r['trace'],reference['trace']):
             assert actual['bit']==base['bit']

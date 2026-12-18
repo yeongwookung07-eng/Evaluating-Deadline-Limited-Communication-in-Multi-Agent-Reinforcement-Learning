@@ -61,6 +61,6 @@ SMACv2 requires a separate StarCraft II installation, maps and simulator depende
 
 ## Verification scope
 
-The CPU checks covered 6,175 asset hashes, 375 checkpoints, 2,654 sampled states, 800 paired prefixes, 100 receiver probe conditions, and 1,200 receiver intervention episodes. The test suite passed 63 tests and skipped one that requires separate early smoke-test inputs. See the [verification logs](validation_clean_cpu_20261126.json).
+The CPU checks covered 6,175 asset hashes, 375 checkpoints, 2,654 sampled states, 800 paired prefixes, 100 receiver probe conditions, and 1,200 receiver intervention episodes. The original suite passed 63 tests and skipped one missing fixture. The [follow-up](../../docs/research_experiment_journal.md) includes the fixture and two additional tests. All 66 passed. See the [verification logs](validation_clean_cpu_20261126.json).
 
 The timing analysis uses saved observations from 18,000 broadcast episodes. For new measurements, copy the YAML configurations and choose fresh output directories. Host load can affect timing. New MNIST evaluations require the raw images. See the [deployment guide](../deadline_comm/deployment_robustness/README.md) for commands and limitations.

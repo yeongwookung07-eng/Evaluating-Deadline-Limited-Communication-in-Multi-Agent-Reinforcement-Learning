@@ -1,0 +1,169 @@
+{
+  "status": "completed",
+  "phase": "evaluate",
+  "created_utc": "2026-11-17T09:15:49.739602+00:00",
+  "config": {
+    "question": "Can recurrent communication learning and causal deadline evaluation complete consistently?",
+    "hypothesis": "Delivery masks reproduce the same cached utilities during replay.",
+    "strongest_control": "Same policy weights and environment seeds for all five gates.",
+    "falsification": "Any future-message leakage, inconsistent replay, nonfinite loss, or missing artifact fails smoke.",
+    "environment": {
+      "n_agents": 5,
+      "state_numbers": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "group_ids": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "policy": {
+      "hidden_dim": 16,
+      "message_dim": 8,
+      "mixer": "qmix"
+    },
+    "harness": {
+      "deadline_ns": 5000000,
+      "r_post_ns": 1000000,
+      "training_ready_ns": 500000,
+      "link": {
+        "bandwidth_bytes_s": 100000,
+        "latency_ns": 50000,
+        "header_bytes": 16
+      },
+      "gate": {
+        "period": 2,
+        "p": 0.5,
+        "q_threshold": 0.1,
+        "message_threshold": 0.1
+      }
+    },
+    "learner": {
+      "optimizer": "adam",
+      "learning_rate": 0.0005,
+      "gamma": 0.99,
+      "grad_clip": 10.0,
+      "target_update_interval": 2
+    },
+    "training": {
+      "episodes": 10,
+      "batch_size": 2,
+      "replay_capacity": 20,
+      "epsilon": 0.2,
+      "method": "mixed"
+    },
+    "evaluation": {
+      "seed": 41000,
+      "episodes": 2,
+      "warmup_episodes": 1,
+      "budget_tolerance": 0.05,
+      "conditions": [
+        {
+          "name": "smoke"
+        }
+      ]
+    }
+  },
+  "config_hash": "1cd013afee711db70ac9dd0d159c07cf0f46c077a4fd12ac64227b6026ea66b9",
+  "seed": 41000,
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:13:31) [GCC 14.3.0]",
+  "torch": "2.11.0+cu128",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "threads": 1,
+  "interop_threads": 1,
+  "source_hashes": {
+    "experiments/deadline_comm/train.py": "0176045c73db5603b166f0d1b9a5f8e3a82e3e5ecca8212067816c7fc5c59a05",
+    "experiments/deadline_comm/policy.py": "a866b9b3565086565a810e61a27ef65c871178999debc21e4c7242875e3be8a0",
+    "experiments/deadline_comm/learner.py": "12d5df1e45452bbfd464530b38cf76d09bcdda080e2a3ded68d99db86fb43bb7",
+    "experiments/deadline_comm/evaluate.py": "29345d7ac35e0ef6e2061be7af3c7db6f96c80b7e525a3692974c3a2a0e0bbe5",
+    "experiments/deadline_comm/common.py": "852396ad2da0378d4a42fce92686608cd34085e67082af2d8b408e446d49e24d",
+    "experiments/deadline_comm/replay.py": "edc439331a3b5a7efc33b33b27bf7035c2f1442cf88b61b28ab1144dccccdf59",
+    "experiments/deadline_comm/analyze.py": "ea2ad9969fdc6030def1db77aa5271da6ccbe0f5724936ce3968eb3a37f2108e",
+    "experiments/deadline_comm/gates.py": "0fd762fb920b605e67ec6002691428b26dc953eef0aa2cab13aef8fe71086ff1",
+    "experiments/deadline_comm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/deadline_comm/transport.py": "49fab0faf8679e42b5ead4ae0a65ce652683440592e4c2b32bd58d2f7f036696",
+    "experiments/deadline_comm/calibrate.py": "bc3679215e2c3a93a5cc602c0cc76fcb8e45f020b7ec0a1a03258c7708c73c89",
+    "experiments/deadline_comm/harness.py": "b24ca2409cd4bc94f608dd1c65b9d19073b4bc2f42a5d8a2fe8287f66bd6638e",
+    "experiments/deadline_comm/timing.py": "0db06d2c3421971429e04395370c28f91d1ec6d2b6a2821b6ef844374299fb7f",
+    "experiments/deadline_comm/adapters/hallway.py": "c7c3d9fe5e2768c478647b2197aca35a1513f4cb082192a382a740b2ac6e5296",
+    "experiments/deadline_comm/adapters/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/deadline_comm/tests/test_replay_consistency.py": "ebe954b699ab45ee8a77afafab4d1551c4503f71bfc8fab9a93e714ef9d00774",
+    "experiments/deadline_comm/tests/test_transport.py": "5cbdf58c04936d1d344bf0d589a7a8667540827883e0d337565c6265567ceb0b",
+    "experiments/deadline_comm/tests/test_pipeline.py": "520f51176898fe215eda4dd7092b3c8c59cf9d2ded27380bbd6b43a1d0a413a0",
+    "experiments/deadline_comm/tests/test_deadline_cache.py": "26851baf6f0e58da9526d3739be8345aa03a524655e995926f82ce9c5d5a55a0",
+    "external/upstreams/CASEC-MACO-benchmark/src/envs/hallway.py": "f62ef1c6bf3b55e166b51715f8d0b5a5b615113317e7383711325a58fe293e6c",
+    "framework/agents/rnn_agent.py": "10df58be7efefab5dd883ee23a78008ba09290c80a095f6707eb3e73a28787c1",
+    "framework/buffers/episode.py": "cd425ce1c70b13e7f21dcb3ff794fa5b96d8dcb55ba78a64e4e05a487e576a2f",
+    "framework/learners/td_learner.py": "c0383e25eb23008b8957aa05f9268a6b39db3fae6ddf3581fc153c4da265054d",
+    "models/qmix/interface.py": "eb39d248caaab48ea7ca9d88796385f6386b9e29923f0135b87a35210f42949c"
+  },
+  "checkpoint": "experiments/deadline_comm/runs/smoke_train_002/checkpoint.pt",
+  "checkpoint_hash": "08a8f70cf3a71eaf6b755aa2faef2911cb0bbffece187a321c6a3a767e908912",
+  "timing": "measured CPU observation-to-action + virtual serial broadcast wait; no overlap",
+  "transport": "full attempted packet charge; cutoff drops; flush at step boundary; no ACK",
+  "classification": "local diagnostic VBC/TMC-style gates; not native paper reproductions",
+  "checkpoints": {
+    "experiments/deadline_comm/runs/smoke_train_002/checkpoint.pt": "08a8f70cf3a71eaf6b755aa2faef2911cb0bbffece187a321c6a3a767e908912"
+  },
+  "steps": 140,
+  "episodes": 10,
+  "wall_ns": 200330437
+}
