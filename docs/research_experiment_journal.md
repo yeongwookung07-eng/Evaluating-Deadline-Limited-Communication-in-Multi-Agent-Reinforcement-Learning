@@ -40,3 +40,7 @@ python -m experiments.deadline_comm.mnist_disjoint_panel --config experiments/de
 The original CPU audit verified 6,175 asset hashes, loaded 375 checkpoints, checked 2,400 paired episodes and 2,654 sampled sender states, and recomputed 100 probe conditions. The receiver checks cover 1,200 adaptation episodes and 18,000 fallback episodes. The four exported tables agreed with their reference values. Running the original MNIST inference again from checksum-verified images reproduced the saved predictions. The review covered the six headline results and their evaluation code. Historical training and full simulator campaigns were not repeated.
 
 The original test run passed 63 tests and skipped one missing fixture. We recovered that fixture, added checks for the random schedule calculation and all 30 new seed/condition rows, and tightened the receiver audit to reject duplicate or missing episodes and mismatched resets. The revised suite passed all 66 tests. The stricter receiver audit passed on all recorded episodes.
+
+## Project completed · 2026-12-18
+
+The four [overview plots](project_results.png) use the recorded Hallway sender analysis, Broadcast receiver and fallback tables, and original MNIST-sum deadline table. The curves connect tested settings. They do not estimate performance between settings. The [plot script](../experiments/plot_project_results.py) reads the saved values without running an experiment. The original data, controls, follow-up and known limits are retained for reproduction.

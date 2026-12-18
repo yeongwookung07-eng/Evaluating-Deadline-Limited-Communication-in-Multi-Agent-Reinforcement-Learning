@@ -2,13 +2,35 @@
 
 **Evaluating Deadline-Limited Communication in Multi-Agent Reinforcement Learning: Delivery, Computation, and Control**
 
+**Completed · December 2026**  |  Python · PyTorch · NumPy · SciPy · Matplotlib · pytest
+
 ## 1. Project Overview
 
-This project examines what changes when agents send fewer messages under an action deadline. We measured how message delivery, sender selection, computation time, and the use of received information affected decisions and team rewards.
+**Can a team send 80% fewer bytes and still take the same actions?** In one five-agent Hallway setting, it did across all 400 paired episodes. We measured how message delivery, sender selection, computation time, and the use of received information affected decisions and team rewards.
 
 We analyzed [simulation logs](results/runs/) from Hallway and Broadcast and used pairs of handwritten digits from MNIST for the MNIST-sum task.
 
 ## 2. Research and Implementation
+
+The evaluation follows each message from the sender to the action the receiver executes. The two deadlines affect different stages.
+
+```mermaid
+flowchart LR
+    A["Agent observations"] --> B["Sender selection<br/>CPU preparation"]
+    B --> C["Network<br/>Offered bytes"]
+    C --> D{"Arrives<br/>in time?"}
+    D -->|Yes| E["Update cache"]
+    D -->|No| F["Retain prior input"]
+    E --> G["Receiver policy"]
+    F --> G
+    G --> H{"Action<br/>ready?"}
+    H -->|Yes| I["Execute action"]
+    H -->|No| J["Apply fallback"]
+    I --> K["Team reward"]
+    J --> K
+```
+
+The diagram shows the hard-deadline Broadcast evaluation. The MNIST-sum task has a single reception deadline and no cache.
 
 ### ① Validating the learned policies
 
@@ -36,6 +58,8 @@ We analyzed [simulation logs](results/runs/) from Hallway and Broadcast and used
 
 ## 3. Key Experimental Results
 
+![Sender substitutions changed returns in 14–19% of sampled states. Receiver training improved accuracy, but the gain vanished at 500 μs of extra computation. The largest observed MNIST-sum gain occurred at 750 μs.](docs/project_results.png)
+
 | Analysis | Result |
 | --- | --- |
 | [Traffic reduction](results/runs/review_identity_20261119_001/) | In Hallway’s Slow/5 ms setting, only one packet could arrive on time. With fixed preparation times and aligned transmission order, RR reduced offered bytes by **80%**. Received messages, cache histories, actions, and rewards matched across **400 paired episodes**. |
@@ -58,18 +82,27 @@ The results do not establish that DAC consistently outperforms other selectors o
 
 ## 5. Project Outcome
 
-**We built an evaluation framework that tracks which messages arrive, what they cost to process, and how they affect the actions agents execute and the rewards they earn.**
+We built an evaluation framework that tracks which messages arrive, what they cost to process, and how they affect the actions agents execute and the rewards they earn. The final CPU audit verified 6,175 original assets and loaded 375 checkpoints. All 66 tests passed.
+
+**Quick start** — From the repository root, check the original data files with Python 3. This takes no model training or additional packages.
+
+```bash
+python experiments/prepare_inputs.py --check-only
+```
+
+For the full CPU evaluation, follow the [setup guide](experiments/docs/REPRODUCE.md). The [experiment log](docs/research_experiment_journal.md) covers the follow-up and its separate data files.
 
 [Experiments and configurations](experiments/docs/EXPERIMENTS.md) · [Models](models/) · [Checkpoints](checkpoints/) · [Result tables](results/tables/) · [Setup](experiments/docs/REPRODUCE.md)
 
 <details>
 <summary>Reproduce the recorded results</summary>
 
-Follow the [setup guide](experiments/docs/REPRODUCE.md), then run these commands from the repository root. They verify the saved inputs and recompute results on CPU without training new policies.
+After setup, run these commands from the repository root to recompute the tables and rebuild the plots.
 
 ```bash
 python experiments/verify_results.py --recompute --tests
 python experiments/reproduce_paper_tables.py
+python experiments/plot_project_results.py
 ```
 
 Compare the output in `results/local_recompute/paper_tables/` with the [included CSV files](results/tables/). The [verification guide](experiments/docs/TABLE_REPRODUCTION.md) describes which comparisons the scripts reproduce. The [input manifest](results/manifest.json) lists the saved files and their checksums.
