@@ -7,7 +7,7 @@ python experiments/verify_results.py --recompute --tests
 python experiments/reproduce_paper_tables.py
 ```
 
-Both commands must exit with status 0. The first verifies the packaged scientific inputs and retained analyses. The second recomputes the selected table rows below, writes CSVs and checks the formatted rows against the actual editable LaTeX manuscript. It also verifies the primary hard-hold deadline miss rates in the main text. Values are calculated from arrays and actions, not copied from the paper or result-summary JSON. Decimal half-way counts use half-up display rounding; CSV numeric columns retain unrounded values.
+Both commands must exit with status 0. The first verifies the packaged scientific inputs and retained analyses. The second recomputes the selected table rows below, writes CSVs and checks the formatted rows against the reference table extracts in results/table_sources. It also verifies the primary hard-hold deadline miss rates in the main text. Values are calculated from arrays and actions, not copied from the paper or result-summary JSON. Decimal half-way counts use half-up display rounding; CSV numeric columns retain unrounded values.
 
 | Paper table (stable LaTeX label) | Exact export coverage | Raw inputs after preparation | CSV under `results/local_recompute/paper_tables/` |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Expected checkpoints for an immediate comparison:
 | Normal broadcast: hold, extra250 µs | +5.45 pp [1.99, 8.92] |
 | Normal broadcast: hold/zero, extra500 µs | 47.75% for both heads; gain 0 |
 
-`verification.json` records the source-aware failure control and manuscript hashes. Processes are averaged within each training seed; three CPU repetitions do not become 30 independent seeds. Intervals use the paper's seed-level paired Student t calculation. A successful export covers 22 distinct printed rows across four tables, not every table in the manuscript. Other sender/history/probe comparisons are checked by the first command; its detailed scope is in [REPRODUCE.md](REPRODUCE.md).
+`verification.json` records the source-aware failure control and reference extract hashes. Processes are averaged within each training seed; three CPU repetitions do not become 30 independent seeds. Intervals use the paper's seed-level paired Student t calculation. A successful export covers 22 distinct printed rows across four tables, not every table in the manuscript. Other sender/history/probe comparisons are checked by the first command; its detailed scope is in [REPRODUCE.md](REPRODUCE.md).
 
 This reproduces numerical analysis of the saved observations. It does not retrain policies, rerun all environment trajectories or reproduce hardware timings on a new computer. The earlier small frozen replay is part of `verify_results.py`; full MNIST inference requires separately downloaded images, as documented in REPRODUCE.md. Rerunning the measured hard-fallback experiment can change deadline miss rates with host load and therefore need not reproduce its exact recorded percentages. Its separate evaluator, YAML, fixed checkpoints and bounded CPU protocol are in the [component README](../deadline_comm/deployment_robustness/README.md).
 

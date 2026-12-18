@@ -185,7 +185,7 @@ def main():
             writer = csv.DictWriter(out, fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
-        print(f"PASS: {label}: {len(rows)} reaggregated rows match the manuscript.")
+        print(f"PASS: {label}: {len(rows)} reaggregated rows match the reference extracts.")
     primary = next(r for r in hard if r["fallback"] == "hold" and r["post_cost_us"] == 0)
     for key in ("original_miss_pct", "adapted_miss_pct"):
         assert f"{primary[key]:.3f}\\%" in main_source
@@ -195,7 +195,7 @@ def main():
                   computed_rows=checked, distinct_printed_rows=checked - 1,
                   receiver_probe_rows_in_this_export=False, primary_hard_hold=primary,
                   source_aware=source_aware, training=False, new_latency_measurement=False,
-                  manuscript_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                  reference_extract_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                      for p in [ROOT / "results/table_sources/jaamas_main.tex", ROOT / "results/table_sources/jaamas_supplement.tex"]})
     (args.output / "verification.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"PASS: primary miss rates and source-aware failure boundary. Output: {args.output}")

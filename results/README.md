@@ -14,8 +14,10 @@ Run `python experiments/prepare_inputs.py` to verify and copy files to their ori
 
 [The findings](../experiments/docs/RESULTS.md) explain estimates, uncertainty and failed checks. [Setup](../experiments/docs/REPRODUCE.md) describes which statistics can be regenerated and which evaluations require separate datasets or simulators.
 
-The table verifier reads the printed values from the two archived LaTeX sources in [table_sources](table_sources).
+The table verifier reads the printed values from the four reference tables and two deadline miss rates extracted from the archived LaTeX sources in [table_sources](table_sources).
 
-## JAAMAS deployment robustness
+[Recomputed CSVs and verification record](tables/) are generated with `python experiments/reproduce_paper_tables.py --output results/tables` after preparation.
 
-`runs/mnist_uncertain_readiness_20261126_001/` stores the exact uncertainty/cost summaries; `runs/broadcast_hard_deadline_20261126_001/` contains three process runs,18,000episode traces,360,000steps, summaries and independent validation. The manifest now includes5,741assets; original observations are preserved. New NPZ inputs reside under `results/data/runs/`. [Interpretation](../experiments/deadline_comm/deployment_robustness/results/RESULTS.md).
+## Deployment robustness
+
+`runs/mnist_uncertain_readiness_20261126_001/` stores the exact uncertainty/cost summaries; `runs/broadcast_hard_deadline_20261126_001/` contains three process runs, 18,000 episode traces, 360,000 steps, summaries and independent validation. The manifest now includes 6,175 assets; original observations are preserved. New NPZ inputs reside under `results/data/runs/`. [Interpretation](../experiments/deadline_comm/deployment_robustness/results/RESULTS.md).
