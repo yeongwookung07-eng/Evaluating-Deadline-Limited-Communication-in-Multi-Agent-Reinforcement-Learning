@@ -1,56 +1,64 @@
 # Communication Efficiency in Multi-Agent Reinforcement Learning
 
-## 1. Project overview
+**Evaluating Deadline-Limited Communication in Multi-Agent Reinforcement Learning: Delivery, Computation, and Control**
 
-When agents send fewer messages and earn the same reward, what actually changed? We tracked each message from transmission to the action deadline to find out which updates arrived, how much time agents spent choosing senders, and whether the receiving agents used the information to make decisions.
+## 1. Project Overview
 
-The main analyses used [simulation logs](../results/runs/) from Hallway and Broadcast and pairs of handwritten digit images from MNIST for the MNIST-sum task.
+This project examines what changes when agents send fewer messages under an action deadline. We measured how message delivery, sender selection, computation time, and the use of received information affected decisions and team rewards.
 
-## 2. How we evaluated communication
+We analyzed [simulation logs](../results/runs/) from Hallway and Broadcast and used pairs of handwritten digits from MNIST for the MNIST-sum task.
 
-### Validate the learned policies
+## 2. Research and Implementation
 
-We compared policies trained independently with and without communication. We checked whether each policy learned the task before attributing poor performance to the communication method. Five-agent Hallway used oracle demonstrations. Broadcast learned without those demonstrations and passed the learning check. XOR failed in all ten training seeds.
+### ① Validating the learned policies
 
-### Compare attempted transmissions with timely delivery
+- Compared policies trained independently with and without communication.
+- Evaluated five-agent Hallway with oracle demonstrations and Broadcast without them.
+- Checked whether policies learned the task before attributing performance differences to communication. Broadcast passed the learning check. XOR failed across all ten seeds.
 
-We measured the bytes agents tried to send and the payloads that reached receivers before the deadline. Using the same policy checkpoints, initial states, and cache rules, we compared full transmission (Full) with round robin (RR). We recorded sender identities, arrival times, and cached messages to see whether agents received the same information.
+### ② Comparing traffic with received information
 
-### Isolate the effect of sender choice
+- Modeled bandwidth limits and deadlines for receiving messages and taking actions.
+- Measured bytes offered for transmission and payload bytes delivered on time.
+- Tracked sender identities, message timestamps, cached information, and CPU preparation time.
 
-We copied the environment and policy state at a decision point, then changed which agents sent messages while keeping the number of delivered messages fixed. After that decision, we resumed the original scheduling rule and measured how actions and cumulative rewards changed. We compared choices made by RR and the priority heuristic DAC with uniform random selection among feasible sender combinations.
+### ③ Measuring the effect of sender selection
 
-### Test whether receivers use the information
+- Compared full transmission (Full), round robin (RR), uniform random selection, and a priority heuristic (DAC).
+- Replayed a decision with the same policy, environment state, and message count while varying the senders.
+- Resumed the original scheduling rule and compared subsequent actions and cumulative rewards.
 
-We trained a separate decoder, called a probe, to recover the current hidden bit from the receiver’s input in Broadcast. We compared its accuracy with the original policy’s accuracy on held-out episodes. We then used additional labeled examples to train the policy’s action output layer and measured the actions agents actually executed in fresh episodes, including when computation ran past the deadline.
+### ④ Checking how policies use received information
 
-## 3. Key results
+- Trained a separate decoder (probe) to recover the hidden bit from the receiver’s input in Broadcast.
+- Compared the probe’s accuracy with the original policy’s accuracy on held-out episodes.
+- Trained the action output layer with additional labeled examples and evaluated the actions agents executed under a deadline.
 
-| Analysis | What we observed |
+## 3. Key Experimental Results
+
+| Analysis | Result |
 | --- | --- |
-| [Traffic reduction](../results/runs/review_identity_20261119_001/) | In Hallway’s Slow/5 ms setting, only one packet could arrive in time. With fixed preparation times and aligned transmission order, RR cut attempted traffic by **80%**. Received messages, cached information, actions, and rewards matched across **400 paired episodes**. |
-| [Sender choice](../results/tmlr_revision/results/editorial_audit.json) | We tested 2,654 Hallway states. Across four conditions, changing the senders changed subsequent cumulative reward in **13.94–18.86%** of sampled states. |
-| [Information use](../results/runs/tmlr_receiver_probe_20261119_001/summary.json) | In Broadcast tests where the selector knew the information source, the probe reached **99.91–100%** accuracy. The acting policies reached **64.17–78.44%**. |
-| [Receiver training](../results/tables/receiver_controls_acting_rows.csv) | With ordinary RR access and a 2 ms deadline, 100 supervised updates raised Broadcast accuracy from **56.58% to 63.01%**, a gain of **6.43 percentage points**. |
-| [Computation time](../results/tables/hard_action.csv) | When agents repeated their previous action after missing the 2 ms deadline, the gain was **5.63 percentage points**. Adding 500 μs of processing made every candidate action late and eliminated the gain. |
-| [Transmission timing](../results/tables/external_deadlines.csv) | In MNIST-sum, both methods offered 8.5 bytes per episode on average. At a modeled 750 μs cutoff, using known packet readiness raised expected accuracy from 18.78% with random admission to 29.37%, a gain of **10.59 percentage points**. |
+| [Traffic reduction](../results/runs/review_identity_20261119_001/) | In Hallway’s Slow/5 ms setting, only one packet could arrive on time. With fixed preparation times and aligned transmission order, RR reduced offered bytes by **80%**. Received messages, cache histories, actions, and rewards matched across **400 paired episodes**. |
+| [Sender selection](../results/tmlr_revision/results/editorial_audit.json) | Across four Hallway conditions covering 2,654 sampled states, changing senders while keeping the message count fixed changed subsequent returns in **13.94–18.86%** of states. |
+| [Information use](../results/runs/tmlr_receiver_probe_20261119_001/summary.json) | When the Broadcast selector knew the source, the probe achieved **99.91–100%** accuracy and the acting policies achieved **64.17–78.44%**. |
+| [Policy improvement](../results/tables/receiver_controls_acting_rows.csv) | With ordinary RR access and a 2 ms deadline, 100 supervised updates raised accuracy from 56.58% to 63.01%, a gain of **6.43 percentage points** [3.32, 9.54]. |
+| [Computation time](../results/tables/hard_action.csv) | When agents repeated their previous action after missing the 2 ms deadline, the gain was **5.63 percentage points** [1.80, 9.46]. Adding 500 μs of processing made every candidate action late and eliminated the gain. |
+| [Transmission timing](../results/tables/external_deadlines.csv) | At a modeled 750 μs cutoff and 8.5 offered bytes per episode, using known packet readiness improved MNIST-sum accuracy by **10.59 percentage points** [7.25, 13.92] over one random schedule. Averaging over all random schedules with the same packet count gave **9.88 points** on the original pairs and **9.86 points** [7.36, 12.37] on [1,024 new pairs](../docs/research_experiment_journal.md). |
 
-### Follow-up on new MNIST images
+Brackets show 95% confidence intervals for paired gains across training seeds. Broadcast used ten seeds and MNIST-sum used three.
 
-The original 10.59-point gain used one random transmission schedule. Averaging all schedules with the same packet count gave 9.88 points on the original pairs. On 1,024 new pairs we measured **9.86 points** [7.36, 12.37]. All three policies benefited. The separately trained no-bias controls gained only 0.016 points. [Experiment design, results and checks](../docs/research_experiment_journal.md)
+## 4. Analysis and Conclusions
 
-## 4. What the results mean
+- **Lower traffic can preserve received information.** In the one-packet Hallway setting, RR removed transmissions that would have missed the deadline.
+- **Equal message counts can hide different information.** When two packets could arrive, sender histories differed in all 400 Hallway pairs despite equal counts on shared steps.
+- **Computation time can erase a performance gain.** A better decision helps only if the agent can execute it in time.
+- **Policies can leave useful information unused.** The Broadcast probe recovered the hidden bit more reliably than the original policies acted on it. Additional supervision improved the actions agents executed.
 
-- **Sending fewer bytes can preserve what agents know.** In the one-packet Hallway setting, RR removed transmissions that would have missed the deadline anyway.
-- **Equal message counts can hide different information.** When two packets could arrive, Full and RR delivered the same counts on shared steps, yet their sender histories differed in all 400 pairs.
-- **A sender can affect reward without being consistently better.** When we weighted episodes equally, all four confidence intervals for the original selection’s advantage over uniform selection included zero. The results do not establish that DAC consistently outperforms other methods.
-- **Useful information only improves control if the policy can act on it in time.** The probe showed what receivers could infer. The training and deadline tests showed how much of that information improved the actions they executed.
+The results do not establish that DAC consistently outperforms other selectors or that the findings generalize across large benchmarks. In Hallway, a controller using only local distance and a shared clock solved all 1,024 starts without messages. [Detailed findings and limitations](docs/RESULTS.md)
 
-These findings depend on the tasks, trained policies, and timing conditions we tested. A controller using only local distance and a shared clock solved all 1,024 Hallway starts without communication. The [learning and replay limitations](docs/RESULTS.md) also restrict how far we can generalize to larger benchmarks.
+## 5. Project Outcome
 
-## 5. Project outcome
-
-We built an evaluation framework that traces how a communication decision affects traffic, delivery, computation time, and team reward. By replaying the same decision with different senders and checking the action each agent executed, we could identify where a communication change affected performance.
+**We built an evaluation framework that tracks which messages arrive, what they cost to process, and how they affect the actions agents execute and the rewards they earn.**
 
 [Experiment map](docs/EXPERIMENTS.md) · [Configuration guide](docs/CONFIGURATION.md) · [Reproduction instructions](docs/REPRODUCE.md)
 
